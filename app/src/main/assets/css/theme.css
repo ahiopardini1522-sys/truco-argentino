@@ -1,0 +1,39 @@
+/* Tema "Premium oscuro": negro carbón, paño verde profundo y dorado. */
+@font-face{font-family:Cardo;src:url(../fonts/Cardo-Regular.woff) format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:Cardo;src:url(../fonts/Cardo-Bold.woff) format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:Montserrat;src:url(../fonts/Montserrat.woff) format('woff');font-weight:100 900;font-display:swap}
+:root{
+  color-scheme:dark;
+  --bg:#09090a;--bg2:#111113;--panel:#141416;--panel2:#1b1b1e;
+  --ink:#f4efe4;--muted:#9b968b;--dim:#6b675f;
+  --gold:#d6b25e;--gold-hi:#f3dc9a;--gold-lo:#9c7a2e;
+  --line:rgba(214,178,94,.38);--line-soft:rgba(214,178,94,.16);
+  --felt:#0f2c21;--felt-hi:#174233;--felt-lo:#06140e;
+  --crimson:#7d1f1a;--crimson-hi:#a8322a;
+  --serif:Cardo,'Cormorant Garamond',Georgia,serif;--sans:Montserrat,Inter,system-ui,sans-serif;
+  --goldgrad:linear-gradient(180deg,#f6e3a6 0%,#dcb862 45%,#a9842f 100%);
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);background-image:radial-gradient(120% 60% at 50% -10%,#1c1d21 0%,var(--bg) 60%);color:var(--ink);font:500 15px/1.4 var(--sans);user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.gold{background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* botones cápsula */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;background:linear-gradient(180deg,#1d1d20,#121214);border:1px solid var(--line);color:var(--ink);font:600 14.5px/1.1 var(--sans);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 16px rgba(0,0,0,.45);transition:transform .12s,border-color .2s,box-shadow .2s;text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.3;box-shadow:none}
+.btn.primary{background:var(--goldgrad);color:#1a1205;border-color:#f6e3a6;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 22px rgba(214,178,94,.25)}
+.btn.danger{background:linear-gradient(180deg,#3a1411,#220b09);border-color:rgba(214,178,94,.55);color:var(--gold-hi)}
+.btn.ghost{background:transparent;border-color:transparent;box-shadow:none;color:var(--muted)}
+.btn.outline{background:transparent;color:var(--gold-hi)}
+/* paneles */
+.panel{background:linear-gradient(180deg,#17171a,#101012);border:1px solid var(--line-soft);border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04)}
+.seg{display:flex;background:#0c0c0d;border:1px solid var(--line-soft);border-radius:999px;padding:4px;gap:2px}
+.seg button{flex:1;min-height:40px;padding:0 12px;border-radius:999px;font:600 13.5px var(--sans);color:var(--muted);transition:background .2s,color .2s}
+.seg button.on{background:var(--goldgrad);color:#1a1205;box-shadow:0 4px 12px rgba(214,178,94,.25)}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);border:0;margin:14px 0}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(3,3,4,.78);display:flex;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ov[hidden]{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

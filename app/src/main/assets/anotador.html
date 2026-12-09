@@ -1,86 +1,76 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Anotador de truco</title>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/theme.css">
 <style>
-/* VOICE: pizarra de bodegón, a mano, rápida de usar en la mesa
-IDEA: los fósforos en cuadraditos de cinco, como se anota de verdad
-PICTURE: columnas de fósforos que se van armando, con la raya de las buenas
-COLOUR and TYPE: pizarra verde oscura, palito madera, cabeza roja; Alfa Slab One + Barlow
-LAYOUT: barra con opciones, columnas de equipos, botones grandes abajo de cada uno */
-:root{color-scheme:dark;--bg:#17251f;--bg2:#21352c;--ink:#f1ede2;--stick:#e8c78a;--head:#e2483a;--gold:#f3c34f}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg) radial-gradient(ellipse at 50% 0%,#24392f,var(--bg) 70%);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif;overflow-x:clip;user-select:none;-webkit-user-select:none;min-height:100dvh}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none}
-button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.app{max-width:620px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 10px max(16px,env(safe-area-inset-bottom))}
-.bar{display:flex;gap:8px;align-items:center;margin-bottom:8px}
-.bar h1{font:24px/1 'Alfa Slab One',Georgia,serif;margin:0;flex:1}
-.ic{min-height:40px;padding:0 12px;border-radius:12px;background:var(--bg2);font-weight:700;font-size:14px;border:1px solid #ffffff1c}
-.opts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.seg{display:flex;background:var(--bg2);border-radius:12px;padding:3px;gap:2px}
-.seg button{min-height:38px;padding:0 12px;border-radius:9px;font-weight:700;font-size:14px}
-.seg button.on{background:var(--gold);color:#2a1d05}
-.cols{display:grid;gap:8px}
+/* VOICE: libreta de anotador de un club privado
+IDEA: los fósforos de siempre, en cuadraditos de cinco, sobre paneles negros con filete dorado
+PICTURE: columnas de fósforos que se van armando, con la raya dorada de las buenas
+COLOUR and TYPE: negro carbón, dorado, palito marfil con cabeza carmesí; Cardo y Montserrat
+LAYOUT: barra con opciones, columnas por equipo, cápsulas grandes abajo */
+.app{max-width:620px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom))}
+.bar{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.bar h1{font:700 30px/1 var(--serif);margin:0;flex:1;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ic{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font:600 13px var(--sans);color:var(--gold-hi);background:#111113}
+.opts{display:flex;gap:8px;margin-bottom:12px}
+.opts .seg{flex:1}.opts .seg:last-child{flex:1.45}.opts .seg button{white-space:nowrap;padding:0 6px}
+.cols{display:grid;gap:10px}
 .cols.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.cols.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.col{background:var(--bg2);border-radius:18px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;border:2px solid transparent;box-shadow:0 6px 16px #0006}
-.col.lead{border-color:#f3c34f55}
-.col.win{border-color:var(--gold);box-shadow:0 0 0 4px #f3c34f33,0 6px 16px #0006}
-.col input{width:100%;background:transparent;border:0;border-bottom:2px dashed #ffffff30;text-align:center;font-weight:700;font-size:18px;padding:4px 2px;user-select:text}
-.pts{font:50px/1 'Alfa Slab One',Georgia,serif;color:var(--gold)}
-.n3 .pts{font-size:40px}
-.pts.bump{animation:bump .4s}
-@keyframes bump{40%{transform:scale(1.3)}}
-.sub{font-size:13px;opacity:.75;height:18px}
-.boxes{display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px 0}
+.cols.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.col{background:linear-gradient(180deg,#17171a,#0f0f11);border:1px solid var(--line-soft);border-radius:22px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 16px 36px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);transition:border-color .3s,box-shadow .3s}
+.col.lead{border-color:var(--line)}
+.col.win{border-color:var(--gold-hi);box-shadow:0 0 0 1px var(--gold),0 0 30px rgba(214,178,94,.25)}
+.col input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line-soft);text-align:center;font:600 15px var(--sans);color:var(--ink);padding:4px 2px 6px;user-select:text}
+.pts{font:700 54px/1 var(--serif);background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:4px}
+.n3 .pts{font-size:42px}
+.pts.bump{animation:bump .45s}
+@keyframes bump{40%{transform:scale(1.25)}}
+.sub{font:500 12px var(--sans);color:var(--muted);height:16px}
+.boxes{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0}
 .boxes svg{width:min(23vw,74px);height:min(23vw,74px);display:block}
 .n3 .boxes svg{width:min(19vw,60px);height:min(19vw,60px)}
 .t30 .boxes svg{width:min(16vw,54px);height:min(16vw,54px)}
-.t30 .pts{font-size:42px}
+.t30 .pts{font-size:46px}
 .boxes svg line{stroke-dasharray:60;stroke-dashoffset:0}
 .boxes svg .nw line{animation:draw .35s ease-out}
 .boxes svg .nw circle{animation:fade .35s ease-out}
 @keyframes draw{from{stroke-dashoffset:60}}
 @keyframes fade{from{opacity:0}}
-.sep{width:100%;text-align:center;font-size:12px;opacity:.85;border-top:2px solid #ffffff55;padding-top:2px;margin:3px 0;font-weight:700;color:var(--gold)}
-.plus{width:100%;min-height:64px;border-radius:15px;background:linear-gradient(#ee5a4c,#c2352a);font:28px/1 'Alfa Slab One',Georgia,serif;box-shadow:0 5px 0 #7d1f17}
-.plus:active{transform:translateY(4px);box-shadow:0 1px 0 #7d1f17}
-.plus:disabled{opacity:.4}
+.sep{width:80%;text-align:center;font:400 13px var(--serif);font-style:italic;color:var(--gold);padding-top:3px;margin:4px 0;border-top:1px solid var(--line)}
+.plus{width:100%;min-height:60px;border-radius:999px;background:var(--goldgrad);color:#1a1205;font:700 26px/1 var(--serif);border:1px solid #f6e3a6;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px rgba(214,178,94,.2);transition:transform .12s}
+.plus:active{transform:scale(.96)}
+.plus:disabled{opacity:.35}
 .mini{display:flex;gap:5px;width:100%}
-.mini button{flex:1;min-height:44px;border-radius:12px;background:#ffffff16;font-weight:700;border:1px solid #ffffff20}
-.wins{font-size:12px;opacity:.75;text-align:center}
-.foot{display:flex;gap:8px;margin-top:12px}
-.foot button{flex:1;min-height:50px;border-radius:13px;background:var(--bg2);font-weight:700;border:1px solid #ffffff22}
-.ov{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
-.ov[hidden]{display:none}
-.box{background:#f6f1e4;color:#17251f;border-radius:20px;padding:20px;max-width:400px;width:100%;max-height:calc(100dvh - 32px);overflow:auto;animation:pop .3s}
-@keyframes pop{from{opacity:0;scale:.85}}
-.box h2{font:30px/1.05 'Alfa Slab One',Georgia,serif;margin:0 0 8px;text-align:center}
-.box p{text-align:center;margin:4px 0}
-.box .r{display:flex;gap:8px;margin-top:14px}
-.box .r button{flex:1;min-height:48px;border-radius:12px;background:#17251f;color:#f6f1e4;font-weight:700}
-.box .r button.alt{background:#fff;color:#17251f;border:2px solid #17251f}
+.mini button{flex:1;min-height:42px;border-radius:999px;border:1px solid var(--line);font:600 13.5px var(--sans);color:var(--ink);background:#111113}
+.wins{font:500 11.5px var(--sans);color:var(--dim);text-align:center}
+.foot{display:flex;gap:10px;margin-top:14px}
+.foot .btn{flex:1}
+.box{background:linear-gradient(180deg,#17171a,#0f0f11);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:22px;max-width:400px;width:100%;max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.8);animation:rise .35s cubic-bezier(.2,.8,.3,1)}
+.box h2{font:700 32px/1.05 var(--serif);margin:0 0 8px;text-align:center;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.box p{text-align:center;margin:4px 0;color:var(--muted)}
+.box .score{font:700 40px var(--serif);color:var(--ink)}
+.box .r{display:flex;gap:8px;margin-top:16px}
+.box .r button{flex:1;min-height:48px;border-radius:999px;background:var(--goldgrad);color:#1a1205;font:600 14px var(--sans);border:1px solid #f6e3a6}
+.box .r button.alt{background:transparent;color:var(--gold-hi);border-color:var(--line)}
 .hist{list-style:none;padding:0;margin:8px 0}
-.hist li{padding:8px 2px;border-bottom:1px solid #ddd5c3;font-size:14px}
-.hist li small{display:block;color:#7a6a5a}
-.hist li b{color:#1f6a43}
-.tot{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
-.tot span{background:#e6dfcd;border-radius:10px;padding:3px 10px;font-size:13px;font-weight:700}
-.empty{text-align:center;color:#7a6a5a;padding:14px 0}
-.sw{display:flex;justify-content:space-between;align-items:center;padding:8px 2px;border-bottom:1px solid #ddd5c3;font-weight:700}
-.sw button{min-width:72px;min-height:38px;border-radius:20px;background:#d8d0bf;font-weight:700;color:#17251f}
-.sw button.on{background:#1f6a43;color:#fff}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hist li{padding:10px 2px;border-bottom:1px solid var(--line-soft);font-size:14px}
+.hist li small{display:block;color:var(--dim);margin-top:2px}
+.hist li b{color:var(--gold-hi)}
+.tot{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.tot span{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font:600 12.5px var(--sans);color:var(--gold-hi)}
+.empty{text-align:center;color:var(--dim);padding:16px 0}
+.sw{display:flex;justify-content:space-between;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line-soft);font-weight:600}
+.sw button{min-width:72px;min-height:36px;border-radius:999px;border:1px solid var(--line);font:600 13px var(--sans);color:var(--muted)}
+.sw button.on{background:var(--goldgrad);color:#1a1205;border-color:#f6e3a6}
 </style>
+
 <script src="js/audio.js"></script>
 </head><body>
 <div class="app">
  <div class="bar"><h1>Anotador</h1><button class="ic" id="histBtn">Historial</button><button class="ic" id="cfgBtn">Ajustes</button></div>
  <div class="opts"><div class="seg" id="segT"></div><div class="seg" id="segN"></div></div>
  <div class="cols" id="cols"></div>
- <div class="foot"><button id="undo">Deshacer</button><button id="reset">Nueva partida</button></div>
+ <div class="foot"><button class="btn" id="undo">Deshacer</button><button class="btn outline" id="reset">Nueva partida</button></div>
 </div>
 <div class="ov" id="ov" hidden><div class="box" id="box"></div></div>
 <script>
@@ -94,9 +84,9 @@ const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // palitos: arriba, derecha, abajo, izquierda y la diagonal que cierra
 const L = [[10, 9, 50, 11], [51, 10, 49, 50], [50, 51, 10, 49], [9, 50, 11, 10], [13, 47, 47, 13]];
-const stick = (l, nw) => { const [a, b, c, d] = l; return `<g class="${nw ? 'nw' : ''}"><line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#e8c78a" stroke-width="4.2" stroke-linecap="round"/><line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#b98d4a" stroke-width="1.2" stroke-linecap="round" opacity=".6"/><circle cx="${c}" cy="${d}" r="4" fill="#e2483a"/><circle cx="${c - .8}" cy="${d - .8}" r="1.3" fill="#ff9a8a"/></g>`; };
+const stick = (l, nw) => { const [a, b, c, d] = l; return `<g class="${nw ? 'nw' : ''}"><line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#efe2c0" stroke-width="4" stroke-linecap="round"/><line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#c9a96a" stroke-width="1.1" stroke-linecap="round" opacity=".7"/><circle cx="${c}" cy="${d}" r="4" fill="#a8322a"/><circle cx="${c - .8}" cy="${d - .8}" r="1.3" fill="#e0776c"/></g>`; };
 let fresh = [-1, -1];
-const boxSVG = (cnt, base, ti) => `<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="4" y="4" width="52" height="52" rx="6" fill="none" stroke="#ffffff10"/>${L.slice(0, cnt).map((l, k) => stick(l, fresh[0] === ti && base + k >= fresh[1])).join('')}</svg>`;
+const boxSVG = (cnt, base, ti) => `<svg viewBox="0 0 60 60" aria-hidden="true"><rect x="4" y="4" width="52" height="52" rx="7" fill="none" stroke="rgba(214,178,94,.14)"/>${L.slice(0, cnt).map((l, k) => stick(l, fresh[0] === ti && base + k >= fresh[1])).join('')}</svg>`;
 function sub(s) { return S.target === 30 ? (s < 15 ? `${s} malas` : s === 15 ? 'entró a las buenas' : `${s - 15} buenas`) : (S.target - s) + ' para ganar'; }
 function render() {
   const nb = S.target / 5, lead = Math.max(...S.s.slice(0, S.n));
@@ -152,7 +142,7 @@ function undo() {
 function reset() { S.s = [0, 0, 0]; S.log = []; S.done = false; $('ov').hidden = true; save(); render(); }
 function open(html) { $('box').innerHTML = html; $('ov').hidden = false; }
 function showWin(i) {
-  open(`<h2>¡Ganó ${esc(S.names[i])}!</h2><p style="font:34px 'Alfa Slab One',Georgia,serif">${S.s.slice(0, S.n).join(' – ')}</p><p>${S.wins[S.names[i]]} ${S.wins[S.names[i]] === 1 ? 'partida ganada' : 'partidas ganadas'}</p>
+  open(`<h2>¡Ganó ${esc(S.names[i])}!</h2><p class="score">${S.s.slice(0, S.n).join(' – ')}</p><p>${S.wins[S.names[i]]} ${S.wins[S.names[i]] === 1 ? 'partida ganada' : 'partidas ganadas'}</p>
     <div class="r"><button data-x="reset">Nueva partida</button><button class="alt" data-x="undo">Deshacer</button></div>`);
 }
 function showHist() {

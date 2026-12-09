@@ -15,7 +15,7 @@ const DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="t
 <linearGradient id="g-hoja" x1="0" x2="1"><stop offset="0" stop-color="#f2f6fc"/><stop offset=".45" stop-color="#b8cbe6"/><stop offset="1" stop-color="#5f80b3"/></linearGradient>
 <linearGradient id="g-palo" x1="0" x2="1"><stop offset="0" stop-color="#d6e08a"/><stop offset=".4" stop-color="#9bb84a"/><stop offset="1" stop-color="#4f7424"/></linearGradient>
 <linearGradient id="g-tela" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
-<pattern id="dorso" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#1f3f7a"/><path d="M0 6H12M6 0V12" stroke="#2f5fa8" stroke-width="2"/><circle cx="6" cy="6" r="1.6" fill="#e9c46a"/></pattern>
+<pattern id="dorso" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#0d0d0f"/><path d="M0 5H10M5 0V10" stroke="#3a2f17" stroke-width=".8"/><circle cx="5" cy="5" r="1.1" fill="#c9a54e"/></pattern><linearGradient id="g-marco" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc9a"/><stop offset=".5" stop-color="#c9a54e"/><stop offset="1" stop-color="#8f6d26"/></linearGradient>
 <symbol id="p-oro" viewBox="0 0 40 40" overflow="visible">
  <circle cx="20" cy="20" r="18.8" fill="url(#g-oro)" stroke="#6b4300" stroke-width="1.3"/>
  <circle cx="20" cy="20" r="15.3" fill="none" stroke="${RED}" stroke-width="2.6"/>${beads(20, 20, 15.3, 14, .9, '#fbe39a')}
@@ -107,7 +107,7 @@ function frame(s) {
 }
 function corner(c) {
   const fs = c.n >= 10 ? 13 : 15;
-  return `<g fill="${COL[c.s]}" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="${fs}" text-anchor="middle"><text x="15" y="25">${c.n}</text><text x="85" y="137">${c.n}</text></g>`;
+  return `<g fill="${COL[c.s]}" font-family="Cardo,Georgia,serif" font-weight="700" font-size="${fs}" text-anchor="middle"><text x="15" y="25">${c.n}</text><text x="85" y="137">${c.n}</text></g>`;
 }
 
 /* --- figuras --- */
@@ -222,10 +222,10 @@ function svg(c) {
     else body = TALL[c.n].map(([x, y, l, r, f, k]) => pip(c.s, x, y, l, r, f, c.s === 'espada' && c.n > 1 && !k)).join('');
   } else if (c.n === 11) body = rider(c);
   else body = standing(c, c.n === 12);
-  return `<svg viewBox="0 0 100 150" class="cs" aria-hidden="true"><rect x="1" y="1" width="98" height="148" rx="8" fill="#fdfbf4"/>${frame(c.s)}${body}${corner(c)}</svg>`;
+  return `<svg viewBox="0 0 100 150" class="cs" aria-hidden="true"><rect x="0" y="0" width="100" height="150" rx="8" fill="#faf6ec"/><rect x="2.6" y="2.6" width="94.8" height="144.8" rx="6.4" fill="none" stroke="url(#g-marco)" stroke-width="1.1"/>${frame(c.s)}${body}${corner(c)}</svg>`;
 }
 function back() {
-  return `<svg viewBox="0 0 100 150" class="cs" aria-hidden="true"><rect x="1" y="1" width="98" height="148" rx="8" fill="#fdfbf4"/><rect x="6" y="6" width="88" height="138" rx="5" fill="url(#dorso)"/><rect x="9" y="9" width="82" height="132" rx="4" fill="none" stroke="#e9c46a" stroke-width="1.2"/><ellipse cx="50" cy="75" rx="22" ry="30" fill="#162e5c" stroke="#e9c46a" stroke-width="2"/><use href="#p-oro" x="38" y="63" width="24" height="24"/></svg>`;
+  return `<svg viewBox="0 0 100 150" class="cs" aria-hidden="true"><rect x="0" y="0" width="100" height="150" rx="8" fill="#0b0b0c"/><rect x="5" y="5" width="90" height="140" rx="5" fill="url(#dorso)"/><rect x="5" y="5" width="90" height="140" rx="5" fill="none" stroke="url(#g-marco)" stroke-width="1.4"/><rect x="9" y="9" width="82" height="132" rx="3.5" fill="none" stroke="#c9a54e" stroke-width=".5" opacity=".7"/><ellipse cx="50" cy="75" rx="21" ry="29" fill="#0b0b0c" stroke="url(#g-marco)" stroke-width="1.4"/><ellipse cx="50" cy="75" rx="17" ry="25" fill="none" stroke="#c9a54e" stroke-width=".5"/><text x="50" y="84" text-anchor="middle" font-family="Cardo,Georgia,serif" font-weight="700" font-size="26" fill="url(#g-marco)">T</text></svg>`;
 }
 const label = c => ({ 1: 'As', 10: 'Sota', 11: 'Caballo', 12: 'Rey' }[c.n] || c.n) + ' de ' + c.s;
 root.Naipes = { inject, svg, back, COL, label };
